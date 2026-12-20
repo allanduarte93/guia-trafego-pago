@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como rastrear vendas da Kiwify no Facebook Ads | Guia Tráfego Pago</title>
+<meta name="description" content="Passo a passo para colocar o Pixel da Meta na Kiwify e fazer o evento de compra aparecer no Gerenciador de Anúncios.">
+<link rel="canonical" href="https://allanduarte93.github.io/guia-trafego-pago/pixel-kiwify-facebook-ads/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como rastrear vendas da Kiwify no Facebook Ads | Guia Tráfego Pago"><meta property="og:description" content="Passo a passo para colocar o Pixel da Meta na Kiwify e fazer o evento de compra aparecer no Gerenciador de Anúncios.">
+<meta property="og:url" content="https://allanduarte93.github.io/guia-trafego-pago/pixel-kiwify-facebook-ads/"><meta property="og:image" content="https://allanduarte93.github.io/guia-trafego-pago/assets/framework.webp">
+<meta property="og:site_name" content="Guia Tráfego Pago"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://allanduarte93.github.io/guia-trafego-pago/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--brown:#211412;--gold:#CDA45D;--red:#CB191B;--cream:#F5EDE0;--ink:#2a1f1c;--muted:#6b5a52}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:18px}
+a{color:#9a6a1f}a:hover{color:var(--red)}
+header.top{background:var(--brown);color:var(--cream)}
+header.top .in{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header.top a{color:var(--cream);text-decoration:none;font-weight:700}
+header.top .cta-mini{background:var(--gold);color:var(--brown);padding:8px 14px;border-radius:999px;font-size:15px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:8px}.crumbs a{color:var(--muted)}
+h1{font-size:32px;line-height:1.25;margin:6px 0 12px;color:var(--brown)}
+h2{font-size:23px;line-height:1.3;margin:34px 0 10px;color:var(--brown)}
+.meta{font-size:14px;color:var(--muted);margin-bottom:20px}
+p.lead{font-size:20px}
+ul{padding-left:22px}li{margin:6px 0}
+.cta{background:var(--brown);color:var(--cream);border-radius:16px;padding:22px;margin:34px 0;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.cta img{width:120px;height:auto;border-radius:10px}
+.cta h3{margin:0 0 6px;color:var(--gold);font-size:20px;line-height:1.3}
+.cta p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
+.btn:hover{filter:brightness(1.1)}
+.faq{border-top:1px solid #eadfcd;margin-top:30px}
+.faq details{border-bottom:1px solid #eadfcd;padding:14px 0}.faq summary{font-weight:700;cursor:pointer}
+.related{background:var(--cream);border-radius:14px;padding:18px 22px;margin-top:34px}
+.related h2{margin-top:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;list-style:none;padding:0}
+.grid li{margin:0}.grid a{display:block;background:#fff;border:1px solid #eadfcd;border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.4;height:100%}
+.grid a:hover{border-color:var(--gold)}
+.hero{background:var(--brown);color:var(--cream);padding:40px 20px}
+.hero .in{max-width:760px;margin:0 auto}.hero h1{color:#fff;font-size:34px}.hero p{font-size:19px}
+footer{background:var(--brown);color:#bfa98a;font-size:14px}footer .in{max-width:760px;margin:0 auto;padding:22px 20px}
+footer a{color:var(--gold)}
+@media(max-width:560px){h1{font-size:27px}.cta{grid-template-columns:1fr}.cta img{width:140px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como rastrear vendas da Kiwify no Facebook Ads", "description": "Passo a passo para colocar o Pixel da Meta na Kiwify e fazer o evento de compra aparecer no Gerenciador de Anúncios.", "inLanguage": "pt-BR", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://allanduarte93.github.io/guia-trafego-pago/pixel-kiwify-facebook-ads/", "author": {"@type": "Person", "name": "Allan Duarte"}, "publisher": {"@type": "Organization", "name": "Guia Tráfego Pago"}, "image": "https://allanduarte93.github.io/guia-trafego-pago/assets/framework.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso de API de Conversões na Kiwify?", "acceptedAnswer": {"@type": "Answer", "text": "Se a opção estiver disponível, ative-a para melhorar a precisão."}}, {"@type": "Question", "name": "Vendas de afiliados aparecem no meu pixel?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de como o afiliado divulga. Vendas pelo link do afiliado podem não ser atribuídas aos seus anúncios."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://allanduarte93.github.io/guia-trafego-pago/"}, {"@type": "ListItem", "position": 2, "name": "Pixel e rastreamento", "item": "https://allanduarte93.github.io/guia-trafego-pago/#pixel-e-rastreamento"}, {"@type": "ListItem", "position": 3, "name": "Como rastrear vendas da Kiwify no Facebook Ads", "item": "https://allanduarte93.github.io/guia-trafego-pago/pixel-kiwify-facebook-ads/"}]}</script>
+</head><body>
+<header class="top"><div class="in"><a href="https://allanduarte93.github.io/guia-trafego-pago/">Guia Tráfego Pago</a><a class="cta-mini" href="https://vendypages.digital/p/framework-lancamento-escala-rapida?utm_source=guia-seo&utm_medium=organic&utm_content=header">Framework R$ 27</a></div></header>
+<main><article><div class="crumbs"><a href="https://allanduarte93.github.io/guia-trafego-pago/">Início</a> › <a href="https://allanduarte93.github.io/guia-trafego-pago/#pixel-e-rastreamento">Pixel e rastreamento</a></div><h1>Como rastrear vendas da Kiwify no Facebook Ads</h1>
+<div class="meta">Por Allan Duarte · Atualizado em 19/12/2026 · Pixel e rastreamento</div>
+<p class="lead">Se você vende pela Kiwify, o evento de compra acontece no checkout dela. Por isso o pixel precisa estar lá também.</p>
+<h2>Onde colocar</h2>
+<p>Na edição do produto, procure a área de pixels de conversão, escolha Facebook e cole o ID do seu pixel.</p>
+<h2>Opções importantes</h2>
+<ul>
+<li>Disparar compra ao gerar Pix ou boleto: decida se quer contar o pagamento gerado ou só o pago. Contar só o pago é mais preciso.</li>
+<li>Domínio: use o domínio verificado, se tiver.</li>
+</ul>
+<h2>Teste</h2>
+<p>Faça uma compra de teste e veja no Gerenciador de Eventos se a compra chegou.</p>
+<aside class="cta"><img src="https://allanduarte93.github.io/guia-trafego-pago/assets/framework.webp" alt="Ebook Framework de Lançamento e Escala Rápida" width="120" height="96" loading="lazy">
+<div><h3>Pare de decidir no achismo</h3><p>O <strong>Framework de Lançamento e Escala Rápida</strong> mostra, com prints reais do Gerenciador, como lançar e decidir o que manter, ajustar ou pausar em 10 minutos. 95 páginas + 3 bônus.</p>
+<a class="btn" href="https://vendypages.digital/p/framework-lancamento-escala-rapida?utm_source=guia-seo&amp;utm_medium=organic&amp;utm_campaign=pixel-kiwify-facebook-ads&amp;utm_content=meio" rel="noopener">Quero o Framework por R$ 27</a></div></aside><h2>Combine com a página</h2>
+<p>Coloque o mesmo pixel na sua página de vendas. Assim a Meta vê o caminho completo: visita, início da compra e compra.</p>
+<aside class="cta"><img src="https://allanduarte93.github.io/guia-trafego-pago/assets/framework.webp" alt="Ebook Framework de Lançamento e Escala Rápida" width="120" height="96" loading="lazy">
+<div><h3>Pare de decidir no achismo</h3><p>O <strong>Framework de Lançamento e Escala Rápida</strong> mostra, com prints reais do Gerenciador, como lançar e decidir o que manter, ajustar ou pausar em 10 minutos. 95 páginas + 3 bônus.</p>
+<a class="btn" href="https://vendypages.digital/p/framework-lancamento-escala-rapida?utm_source=guia-seo&amp;utm_medium=organic&amp;utm_campaign=pixel-kiwify-facebook-ads&amp;utm_content=fim" rel="noopener">Quero o Framework por R$ 27</a></div></aside>
+<section class="faq"><h2>Perguntas frequentes</h2><details><summary>Preciso de API de Conversões na Kiwify?</summary><p>Se a opção estiver disponível, ative-a para melhorar a precisão.</p></details><details><summary>Vendas de afiliados aparecem no meu pixel?</summary><p>Depende de como o afiliado divulga. Vendas pelo link do afiliado podem não ser atribuídas aos seus anúncios.</p></details></section>
+</article>
+<nav class="related"><h2>Leia também</h2><ul class="grid"><li><a href="https://allanduarte93.github.io/guia-trafego-pago/pixel-hotmart-facebook-ads/">Como configurar o Pixel da Meta na Hotmart</a></li><li><a href="https://allanduarte93.github.io/guia-trafego-pago/colunas-gerenciador-de-anuncios/">Como ler as colunas do Gerenciador de Anúncios</a></li><li><a href="https://allanduarte93.github.io/guia-trafego-pago/como-configurar-pixel-meta/">Como configurar o Pixel da Meta no seu site ou página de vendas</a></li><li><a href="https://allanduarte93.github.io/guia-trafego-pago/api-de-conversoes-meta/">API de Conversões da Meta: precisa mesmo?</a></li><li><a href="https://allanduarte93.github.io/guia-trafego-pago/sistema-semaforo-facebook-ads/">Sistema de semáforo no Facebook Ads: manter, ajustar ou pausar</a></li><li><a href="https://allanduarte93.github.io/guia-trafego-pago/como-calcular-cpa-maximo/">Como calcular o CPA máximo no Facebook Ads (com exemplo)</a></li></ul></nav></main>
+<footer><div class="in">© 2026 Guia Tráfego Pago · Conteúdo por Allan Duarte. Este site não é afiliado nem endossado pela Meta Platforms. Facebook e Instagram são marcas da Meta Platforms, Inc. · <a href="https://allanduarte93.github.io/guia-trafego-pago/">Todos os guias</a></div></footer>
+</body></html>

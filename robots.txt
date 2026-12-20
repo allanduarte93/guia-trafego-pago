@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://allanduarte93.github.io/guia-trafego-pago/sitemap.xml
